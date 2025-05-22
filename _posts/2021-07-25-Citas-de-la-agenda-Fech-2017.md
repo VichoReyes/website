@@ -1,7 +1,4 @@
----
-layout: post
-title: Citas de la Agenda Fech 2017
----
+# Citas de la Agenda Fech 2017
 
 Me voy a cambiar de casa ahora, así que estoy botando cosas. Incluyendo una agenda de la Fech de 2017, que nunca usé, pero tenía unas citas graciosas abajo.
 

@@ -1,29 +1,25 @@
----
-layout: post
-title: Utilidades de construcción
-lang: es
----
+# Utilidades de construcción
 
 La idea de este post es que sea una referencia de las cosas cuyos nombres siempre olvido cuando necesito.
 
 ## Cáncamo
 
-![Cáncamo](/images/cancamo.jpeg)
+=> /images/cancamo.jpeg  Cáncamo
 
 Un tornillo que termina en gancho. Puede ser abierto o cerrado.
 
 ## Tarugo
 
-![Tarugo](/images/tarugo.jpeg)
+=> /images/tarugo.jpeg  Tarugo
 
 Para poner un tornillo en paredes. Hay para concreto, tabiques, etc.
 
 Ojo que la palabra también se puede referir a estos cilindros de madera:
 
-![Tarugo de madera](/images/tarugo-madera.jpeg)
+=> /images/tarugo-madera.jpeg  Tarugo de madera
 
 ## Golilla
 
 Las golillas (en el resto del mundo se conocen como Arandelas) sirven para que un tornillo no le haga daño al material en que se atornilla. Son simplemente argollas.
 
-![Golilla en un tornillo](/images/golilla.jpeg)
+=> /images/golilla.jpeg  Golilla en un tornillo
