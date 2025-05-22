@@ -1,7 +1,4 @@
----
-title: It's fine if the Gemini protocol doesn't make sense
-layout: post
----
+# It's fine if the Gemini protocol doesn't make sense
 
 It is common for programmers to think that everything can be transmitted via text. It's also Obviously False, just watch a 3blue1brown video and you'll realize the incredible value that visuals can have for understanding concepts. Yet us programmers keep making that mistake:
 
