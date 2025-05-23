@@ -10,9 +10,11 @@ It is common for programmers to think that everything can be transmitted via tex
 Plaintext is frequently not enough. Arguably, we don't even want our code to be a long boring stream of text: we usually add syntax highlighting to it.
 
 
-Here's an extract from the saying (emphasis mine)
+Here's an extract from the Gemini Application Developer Guide saying
 
 > While Gemtext defaults to UTF-8 and clients are assumed to generally support Unicode, Emoji are not universally available in all clients. The exact visual appearance of Emoji depends on the fonts available to the client, and *particularly terminal-based TUI clients may have difficulty* displaying Emoji properly. Therefore, you can use Emoji as secondary visual cues, but do not rely on them as independent interface element without any descriptive labels.
+
+=> gemini://geminiprotocol.net/docs/app-guide.gmi Gemini Application Developer Guide
 
 When I read something like that, it makes me disagree with the priorities made in the design of Gemini. We're visual creatures, there's very little value in forcing all gemlogs to be readable without a GUI.
 
