@@ -121,7 +121,7 @@ def main():
     env = Environment(loader=FileSystemLoader(TEMPLATES_DIR))
 
     post_contexts = render_posts(env)
-    make_index(post_contexts, env)
+    make_indexes(post_contexts, env)
     copy_static()
 
 
@@ -133,18 +133,26 @@ def copy_static():
         shutil.copytree(dir, dst)
 
 
-def make_index(post_contexts, env):
-    """Creates index.html from posts"""
+def make_indexes(post_contexts, env):
+    """Creates index.html and all.html from posts"""
     index_context = {
         "title": "Index",
-        "posts": post_contexts,
+        "posts": post_contexts[:5],
     }
     template = env.get_template("index.html")
     rendered = template.render(index_context)
     out_path = os.path.join(OUTPUT_DIR, "index.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(rendered)
-    print(f"Index created at {out_path}")
+    all_posts_context = {
+        "title": "All Posts",
+        "posts": post_contexts,
+    }
+    template = env.get_template("all.html")
+    rendered = template.render(all_posts_context)
+    out_path = os.path.join(OUTPUT_DIR, "all.html")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(rendered)
 
 
 def render_posts(env):
