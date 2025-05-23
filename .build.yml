@@ -6,7 +6,7 @@ packages:
 - py3-markdown
 - py3-jinja2
 environment:
-  site: vicho.srht.site
+  site: vichoreyes.cl
 tasks:
 - package: |
     cd blog
