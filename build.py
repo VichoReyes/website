@@ -26,7 +26,7 @@ class DestructuredPost:
         for line in self.content_lines:
             if line.startswith("```") or line.startswith("    "):
                 break
-            line = re.sub(r"^#", "##", line)
+            line = re.sub(r"^#+", "###", line)
             excerpt_lines.append(line)
             if line.strip() != "":
                 nonemty += 1
@@ -97,7 +97,11 @@ def compile_gmi_to_html(content: str) -> str:
             link = link_match.group(1).strip()
             text = link_match.group(2).strip() if link_match.group(2) else "link"
             md_lines.append(f"")
-            md_lines.append(f"[{text}]({link})")
+            _, ext = os.path.splitext(link)
+            if ext in [".jpg", ".png", ".gif", ".webp", ".jpeg"]:
+                md_lines.append(f"![{text}]({link})")
+            else:
+                md_lines.append(f"[{text}]({link})")
             md_lines.append(f"")
         elif line.startswith("* "):
             # list item
