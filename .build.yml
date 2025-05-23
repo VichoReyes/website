@@ -1,0 +1,15 @@
+image: alpine/edge
+oauth: pages.sr.ht/PAGES:RW
+packages:
+- hut
+- python3
+- py3-markdown
+- py3-jinja2
+environment:
+  site: vicho.srht.site
+tasks:
+- package: |
+    python3 build.py
+    tar -C public -cvz . > site.tar.gz
+- upload: |
+    hut pages publish -d $site site.tar.gz
