@@ -8,10 +8,16 @@
 </head>
 
 <body>
-  {{ content|safe }}
-  <small>
-    Published {{ date }}
-  </small>
+  <header>
+    <a href="/">Vicho Reyes's Website</a>
+    <p>
+      Computery guy from Chile. Strongly believes we need to care more about the quality of the software we're making.
+      Sometimes writes in English because he thinks a blog could somehow be interesting for employers.
+  </header>
+  
+  <main>
+    {% block content %}{% endblock %}
+  </main>
 </body>
 
 </html>

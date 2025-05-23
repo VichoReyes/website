@@ -146,7 +146,7 @@ def make_index(post_contexts, env):
 def render_posts(env):
     """Renders from _posts/ to HTML in public/"""
     post_contexts = []
-    template = env.get_template("base.html")
+    template = env.get_template("post.html")
     for filename in os.listdir(POSTS_DIR):
         src_path = os.path.join(POSTS_DIR, filename)
         name, ext = os.path.splitext(filename)
