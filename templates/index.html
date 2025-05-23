@@ -19,8 +19,9 @@
     <h2>
       <a href="{{ post.link }}">{{ post.title }}</a>
     </h2>
-    <small>hola</small>
+    <small>Published {{ post.date }}</small>
     {{ post.excerpt|safe }}
+    <p><a href="{{ post.link }}">Read more</a></p>
     <hr>
     {% endfor %}
     <p><a href="/blog/archive">View all posts</a></p>

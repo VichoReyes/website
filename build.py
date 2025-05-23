@@ -112,7 +112,8 @@ def compile_gmi_to_html(content: str) -> str:
 
 
 def main():
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    shutil.rmtree(OUTPUT_DIR, ignore_errors=True)
+    os.makedirs(OUTPUT_DIR)
     env = Environment(loader=FileSystemLoader(TEMPLATES_DIR))
 
     post_contexts = render_posts(env)
@@ -159,10 +160,15 @@ def render_posts(env):
             print(f"{filename}: {e}")
             continue
 
+        date = re.match(r"^(\d{4}-\d{2}-\d{2})", filename)
+        assert date is not None, f"Filename {filename} does not start with a date"
+        date = date.group(1)
+
         rendered = template.render(
             title=destructured.title,
             content=destructured.to_html(),
             filename=filename,
+            date=date,
         )
         out_path = os.path.join(OUTPUT_DIR, f"{name}.html")
         post_contexts.append(
@@ -170,11 +176,12 @@ def render_posts(env):
                 "title": destructured.title,
                 "link": f"/{name}.html",
                 "excerpt": destructured.excerpt,
+                "date": date,
             }
         )
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(rendered)
-    return post_contexts
+    return sorted(post_contexts, key=lambda x: x["date"], reverse=True)
 
 
 if __name__ == "__main__":
