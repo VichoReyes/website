@@ -172,9 +172,12 @@ def render_posts(env):
             print(f"{filename}: {e}")
             continue
 
-        date = re.match(r"^(\d{4}-\d{2}-\d{2})", filename)
-        assert date is not None, f"Filename {filename} does not start with a date"
-        date = date.group(1)
+        regex_match = re.match(r"^(\d{4}-\d{2}-\d{2})-(.+)\.", filename)
+        assert (
+            regex_match is not None
+        ), f"Filename {filename} does not start with a date"
+        date = regex_match.group(1)
+        slug = regex_match.group(2)
 
         rendered = template.render(
             title=destructured.title,
@@ -182,11 +185,12 @@ def render_posts(env):
             filename=filename,
             date=date,
         )
-        out_path = os.path.join(OUTPUT_DIR, f"{name}.html")
+        out_path = os.path.join(OUTPUT_DIR, slug, "index.html")
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
         post_contexts.append(
             {
                 "title": destructured.title,
-                "link": f"/{name}.html",
+                "link": f"/{slug}",
                 "excerpt": destructured.excerpt,
                 "date": date,
             }
