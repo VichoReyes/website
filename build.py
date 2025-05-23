@@ -1,6 +1,8 @@
+from dataclasses import dataclass
 import os
 import re
 import shutil
+from typing import Literal
 from jinja2 import Environment, FileSystemLoader
 import markdown
 
@@ -10,12 +12,68 @@ OUTPUT_DIR = "public"
 STATIC_DIRS = ["vendor", "images"]
 
 
-def get_title(contents: str, filename: str) -> str:
-    """Gets title from .md or .gmi, as both start with a #"""
+@dataclass
+class DestructuredPost:
+    title: str
+    content_lines: list[str]
+    format: Literal["markdown", "gmi"]
+
+    @property
+    def excerpt(self) -> str:
+        """Returns the first 3 lines of the content. Also demotes headers"""
+        excerpt_lines = []
+        nonemty = 0
+        for line in self.content_lines:
+            if line.startswith("```") or line.startswith("    "):
+                break
+            line = re.sub(r"^#", "##", line)
+            excerpt_lines.append(line)
+            if line.strip() != "":
+                nonemty += 1
+            if nonemty >= 4:
+                break
+        excerpt_precompiled = "\n".join(excerpt_lines)
+        if self.format == "markdown":
+            return markdown.markdown(excerpt_precompiled)
+        elif self.format == "gmi":
+            return compile_gmi_to_html(excerpt_precompiled)
+        else:
+            raise ValueError(f"Unknown format: {self.format}")
+
+    @property
+    def full_content(self) -> str:
+        """Returns the content including the title"""
+        full_lines = [f"# {self.title}", ""] + self.content_lines
+        return "\n".join(full_lines)
+
+    def to_html(self) -> str:
+        """Converts the content to HTML"""
+        if self.format == "markdown":
+            return markdown.markdown(self.full_content)
+        elif self.format == "gmi":
+            return compile_gmi_to_html(self.full_content)
+        else:
+            raise ValueError(f"Unknown format: {self.format}")
+
+
+def destructure_post(contents: str, filename: str) -> DestructuredPost:
+    """Gets title from .md or .gmi, as both start with a #
+    then removes it from the contents"""
     lines = contents.splitlines()
-    for line in lines:
+    if filename.endswith(".md"):
+        format = "markdown"
+    elif filename.endswith(".gmi"):
+        format = "gmi"
+    else:
+        raise ValueError(f"Unknown file format: {filename}")
+    for i, line in enumerate(lines):
         if line.startswith("# "):
-            return line[2:].strip()
+            title = line[2:].strip()
+            return DestructuredPost(
+                title=title,
+                content_lines=lines[i + 1 :],
+                format=format,
+            )
     raise ValueError(f"Title not found in {filename}")
 
 
@@ -53,16 +111,12 @@ def compile_gmi_to_html(content: str) -> str:
     return html
 
 
-def render_with_template(context, template_env):
-    template = template_env.get_template("base.html")
-    return template.render(**context)
-
-
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     env = Environment(loader=FileSystemLoader(TEMPLATES_DIR))
 
-    render_posts(env)
+    post_contexts = render_posts(env)
+    make_index(post_contexts, env)
     copy_static()
 
 
@@ -74,8 +128,24 @@ def copy_static():
         shutil.copytree(dir, dst)
 
 
+def make_index(post_contexts, env):
+    """Creates index.html from posts"""
+    index_context = {
+        "title": "Index",
+        "posts": post_contexts,
+    }
+    template = env.get_template("index.html")
+    rendered = template.render(index_context)
+    out_path = os.path.join(OUTPUT_DIR, "index.html")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(rendered)
+    print(f"Index created at {out_path}")
+
+
 def render_posts(env):
     """Renders from _posts/ to HTML in public/"""
+    post_contexts = []
+    template = env.get_template("base.html")
     for filename in os.listdir(POSTS_DIR):
         src_path = os.path.join(POSTS_DIR, filename)
         name, ext = os.path.splitext(filename)
@@ -83,31 +153,28 @@ def render_posts(env):
             continue
         with open(src_path, "r", encoding="utf-8") as f:
             file_contents = f.read()
-        html_content = ""
         try:
-            if ext == ".md":
-                html_content = markdown.markdown(file_contents)
-            elif ext == ".gmi":
-                html_content = compile_gmi_to_html(file_contents)
+            destructured = destructure_post(file_contents, filename)
         except Exception as e:
             print(f"{filename}: {e}")
             continue
-        if not html_content:
-            print(f"{filename} couldn't be converted to HTML")
-            continue
-        title = get_title(file_contents, filename)
 
-        rendered = render_with_template(
-            {
-                "title": title,
-                "content": html_content,
-                "filename": filename,
-            },
-            env,
+        rendered = template.render(
+            title=destructured.title,
+            content=destructured.to_html(),
+            filename=filename,
         )
         out_path = os.path.join(OUTPUT_DIR, f"{name}.html")
+        post_contexts.append(
+            {
+                "title": destructured.title,
+                "link": f"/{name}.html",
+                "excerpt": destructured.excerpt,
+            }
+        )
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(rendered)
+    return post_contexts
 
 
 if __name__ == "__main__":

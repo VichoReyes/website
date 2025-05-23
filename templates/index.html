@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Blog - Vicho Reyes</title>
+  <link rel="stylesheet" href="/vendor/water.css">
+</head>
+
+<body>
+  <header>
+    <a href="/">Vicho Reyes's Website</a>
+    <a href="/about">About</a>
+  </header>
+
+  <main>
+    <h1>Blog</h1>
+    {% for post in posts %}
+    <h2>
+      <a href="{{ post.link }}">{{ post.title }}</a>
+    </h2>
+    <small>hola</small>
+    {{ post.excerpt|safe }}
+    <hr>
+    {% endfor %}
+    <p><a href="/blog/archive">View all posts</a></p>
+  </main>
+</body>
+
+</html>
