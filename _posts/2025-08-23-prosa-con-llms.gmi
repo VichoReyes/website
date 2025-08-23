@@ -1,4 +1,6 @@
-Los LLMs son fanáticos de escribir cosas con puntos
+# Prosa o viñetas con LLMs
+
+Los LLMs son fanáticos de escribir cosas con viñetas (puntos)
 
 * Demuestran sabiduría
 * ⁠Minimizan spam
