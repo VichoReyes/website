@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="/vendor/water.css">
+</head>
+
+<body>
+  <header>
+    <a href="/">Vicho Reyes's Website</a>
+    <hr>
+  </header>
+
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer>
+    <p>
+      I'm a computery guy from Chile. Believes we need to care more about the quality of the software we're making.
+      Sometimes writes in English but he probably shouldn't.
+    </p>
+    <p>
+      You may be interested in my
+      <a href="http://sr.ht/~vicho">coding projects,</a>
+      my
+      <a href="https://www.linkedin.com/in/vicente-reyes-valdivieso-306300227/">Linkedin profile</a>
+      or just want to <a href="mailto:blog@vichoreyes.cl">Email me</a>
+    </p>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+baseURL = 'https://vichoreyes.cl/'
+languageCode = 'en-us'
+title = "Vicho Reyes's Website"
+
+# Extract date from filename (Jekyll-style: 2019-11-01-slug.md)
+[frontmatter]
+date = [':filename', ':default']
+
+# URL structure: /filename/ (matches original URLs)
+[permalinks]
+posts = '/:filename/'
+
+# Allow raw HTML in markdown
+[markup.goldmark.renderer]
+unsafe = true
+
+# Summary settings
+summaryLength = 70

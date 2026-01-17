@@ -1,4 +1,7 @@
-# Demos of native HTML things
+---
+title: Demos of native HTML things
+date: 2023-06-03
+---
 
 This contains native things, to check how they work on different devices/browsers easily. Most examples are either taken from [Mozilla MDN](https://developer.mozilla.org/en-US/) directly or slightly edited.
 

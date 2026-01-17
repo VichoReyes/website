@@ -1,17 +1,19 @@
-image: alpine/edge
+image: debian/stable
 oauth: pages.sr.ht/PAGES:RW
 packages:
 - hut
-- python3
-- py3-markdown
-- py3-jinja2
+- hugo
 environment:
   site: vichoreyes.cl
 tasks:
 - package: |
     cd blog
-    python3 build.py
+    hugo
     tar -C public -cvz . > site.tar.gz
 - upload: |
     cd blog
     hut pages publish -d $site site.tar.gz
+submitter:
+  git.sr.ht:
+    allow-refs:
+      - refs/heads/master
