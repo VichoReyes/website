@@ -1,7 +1,6 @@
 +++
 title = 'Agent Clis in Termux'
 date = 2026-01-17T23:18:21Z
-draft = true
 +++
 
 Termux is a sort of linux distro for android. It allows you to use a unix terminal in your phone. 
