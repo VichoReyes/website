@@ -1,5 +1,5 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
+<h1 style="view-transition-name: post-{{ .File.ContentBaseName }};">{{ .Title }}</h1>
 {{ .Content }}
 <small>
   Published {{ .Date.Format "2006-01-02" }}
