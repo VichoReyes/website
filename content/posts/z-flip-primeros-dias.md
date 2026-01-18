@@ -3,7 +3,7 @@ title = 'Z Flip: Primeros Días'
 date = 2025-12-03T01:31:32Z
 +++
 
-Tomé la irracional decisión comprar un Samsung Z Flip. Digo irracional porque los plegables son teléfonos que se echan a perder mucho antes y y son caros y tienen menos funcionalidades que otros teléfonos del mismo precio.
+Tomé la irracional decisión de comprar un Samsung Z Flip. Digo irracional porque los plegables son teléfonos que se echan a perder mucho antes y y son caros y tienen menos funcionalidades que otros teléfonos del mismo precio.
 
 Y se sobrecalienta un montón, cosa que no esperaba. 
 

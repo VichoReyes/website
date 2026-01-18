@@ -1,5 +1,5 @@
 +++
-title = 'Agent Clis in Termux'
+title = 'Agent CLIs in Termux'
 date = 2026-01-17T23:18:21Z
 +++
 
