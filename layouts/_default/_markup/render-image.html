@@ -1,0 +1,27 @@
+{{- $src := .Destination -}}
+{{- $alt := .Text -}}
+{{- $title := .Title -}}
+
+{{- /* Strip leading slash to get asset path */ -}}
+{{- $assetPath := strings.TrimPrefix "/" $src -}}
+
+{{- /* Try to get image from assets */ -}}
+{{- $img := resources.Get $assetPath -}}
+
+{{- if $img -}}
+  {{- /* Resize large images (max 800px wide) and convert to webp */ -}}
+  {{- if gt $img.Width 800 -}}
+    {{- $img = $img.Resize "800x webp q85" -}}
+  {{- else -}}
+    {{- $img = $img.Process "webp q85" -}}
+  {{- end -}}
+  <img src="{{ $img.RelPermalink }}"
+       alt="{{ $alt }}"
+       width="{{ $img.Width }}"
+       height="{{ $img.Height }}"
+       loading="lazy"
+       {{- with $title }} title="{{ . }}"{{ end -}}>
+{{- else -}}
+  {{- /* Fallback: render as normal img tag */ -}}
+  <img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}>
+{{- end -}}
