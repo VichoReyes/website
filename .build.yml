@@ -3,6 +3,7 @@ oauth: pages.sr.ht/PAGES:RW
 packages:
 - hut
 - hugo
+- tar
 environment:
   site: vichoreyes.cl
 tasks:
