@@ -1,6 +1,6 @@
 ---
 title: Learn some history while you still can
-date: 2026-xx-xx
+date: 2026-08-22
 draft: true
 ---
 

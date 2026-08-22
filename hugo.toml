@@ -1,14 +1,14 @@
 baseURL = 'https://vichoreyes.cl/'
-languageCode = 'en-us'
+locale = 'en-US'
 title = "Vicho Reyes's Website"
 
 # Extract date from filename (Jekyll-style: 2019-11-01-slug.md)
 [frontmatter]
-date = [':filename', ':default']
+date = [':contentbasename', ':default']
 
 # URL structure: /filename/ (matches original URLs)
 [permalinks]
-posts = '/:filename/'
+posts = '/:contentbasename/'
 
 # Allow raw HTML in markdown
 [markup.goldmark.renderer]

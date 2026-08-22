@@ -1,7 +1,6 @@
 ---
 title: Evidently Firefox
 date: 2026-06-24
-lang: en
 ---
 
 Every once in a while, there's a controversy about something Mozilla does.

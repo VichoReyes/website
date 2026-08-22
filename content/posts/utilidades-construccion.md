@@ -1,7 +1,6 @@
 ---
 title: Utilidades de construcción
 date: 2023-12-22
-lang: es
 ---
 
 La idea de este post es que sea una referencia de las cosas cuyos nombres siempre olvido cuando necesito.

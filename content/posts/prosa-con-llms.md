@@ -1,7 +1,6 @@
 ---
 title: Prosa o viñetas con LLMs
 date: 2025-08-23
-lang: es
 ---
 
 Los LLMs son fanáticos de escribir cosas con viñetas (puntos)
