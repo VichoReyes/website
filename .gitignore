@@ -12,3 +12,4 @@ public/
 resources/
 *.lock
 *~
+.cloudflare
