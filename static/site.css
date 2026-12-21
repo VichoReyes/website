@@ -21,6 +21,13 @@
   gap: 1rem 2rem;
 }
 
+.home-portrait {
+  width: min(100%, 14rem);
+  height: auto;
+  align-self: start;
+  justify-self: center;
+}
+
 .home-grid p:first-child,
 .home-grid ul {
   margin-top: 0;
