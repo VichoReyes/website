@@ -1,7 +1,7 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ .Content }}
-<small>
-  Published {{ .Date.Format "2006-01-02" }}
-</small>
+<article{{ with .Params.language }} lang="{{ . }}"{{ end }}>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ if eq .Section "posts" }}<small>Published {{ .Date.Format "2006-01-02" }}</small>{{ end }}
+</article>
 {{ end }}

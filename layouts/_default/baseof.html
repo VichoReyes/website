@@ -6,12 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ .Title }} | {{ .Site.Title }}</title>
   <link rel="stylesheet" href="/vendor/water.css">
+  <link rel="stylesheet" href="/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="/index.xml">
 </head>
 
 <body>
   <header>
     <a href="/">Vicho Reyes's Website</a>
+    {{ if not .IsHome }}
+    <nav aria-label="Sections">
+      {{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a> {{ end }}
+    </nav>
+    {{ end }}
     <hr>
   </header>
 
@@ -20,10 +26,6 @@
   </main>
 
   <footer>
-    <p>
-      I'm a computery guy from Chile. Believes we need to care more about the quality of the software we're making.
-      Sometimes writes in English but he probably shouldn't.
-    </p>
     <p>
       You may be interested in my
       <a href="http://sr.ht/~vicho">coding projects,</a>
