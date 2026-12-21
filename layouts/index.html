@@ -1,15 +1,13 @@
 {{ define "main" }}
+<h1>{{ .Title }}</h1>
 <div class="home-grid">
-  <section>
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
-  </section>
-  <nav aria-label="Sections">
+  <div>{{ .Content }}</div>
+  <aside aria-label="Contact">
     <ul>
-      {{ range site.Menus.main }}
-      <li><a href="{{ .URL }}">{{ .Name }}</a></li>
-      {{ end }}
+      <li><a href="http://sr.ht/~vicho">SourceHut</a></li>
+      <li><a href="https://www.linkedin.com/in/vicente-reyes-valdivieso-306300227/">LinkedIn</a></li>
+      <li><a href="mailto:blog@vichoreyes.cl">Email me</a></li>
     </ul>
-  </nav>
+  </aside>
 </div>
 {{ end }}

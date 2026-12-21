@@ -1,7 +1,34 @@
+.masthead,
+.masthead nav {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+
+.masthead {
+  justify-content: space-between;
+}
+
+.masthead a[aria-current] {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .home-grid {
   display: grid;
   gap: 1rem 2rem;
-  align-items: baseline;
+}
+
+.home-grid p:first-child,
+.home-grid ul {
+  margin-top: 0;
+}
+
+.home-grid ul {
+  list-style: none;
+  padding: 0;
 }
 
 @media (min-width: 42rem) {
