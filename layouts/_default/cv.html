@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="cv" lang="{{ .Params.language }}">
+  <nav class="cv-languages" aria-label="{{ if eq .Params.language "es" }}Idioma del CV{{ else }}CV language{{ end }}">
+    <strong>{{ if eq .Params.language "es" }}Idioma:{{ else }}Language:{{ end }}</strong>
+    {{ range slice (site.GetPage "/cv") (site.GetPage "/cv-es") }}
+      <a href="{{ .RelPermalink }}" lang="{{ .Params.language }}" hreflang="{{ .Params.language }}" {{ if eq . $ }}aria-current="page"{{ else }}rel="alternate"{{ end }}>{{ if eq .Params.language "es" }}Español{{ else }}English{{ end }}</a>
+    {{ end }}
+  </nav>
+  <h1>{{ .Params.heading }}</h1>
+  {{ .Content }}
+</article>
+{{ end }}
