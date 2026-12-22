@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ .Title }} | {{ .Site.Title }}</title>
   <link rel="stylesheet" href="/vendor/water.css">
-  <link rel="stylesheet" href="/site.css">
+  {{ with resources.Get "css/site.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
   {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="RSS" href="{{ .RelPermalink }}">{{ end }}
   {{ if ne .Kind "404" }}
   <link rel="canonical" href="{{ .Permalink }}">
@@ -51,7 +51,7 @@
     <select id="language-picker" aria-label="{{ T "language" }}" autocomplete="off" hidden>
         {{ range .AllTranslations }}<option value="{{ .RelPermalink }}" lang="{{ .Language.Lang }}"{{ if eq . $ }} selected{{ end }}>{{ .Language.Label }}</option>{{ end }}
     </select>
-    <script src="{{ "language-picker.js" | relURL }}" defer></script>
+    {{ with resources.Get "js/language-picker.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
     <noscript>
       {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
     </noscript>
