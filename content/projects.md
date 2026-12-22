@@ -11,7 +11,7 @@ menu:
 A terminal-based implementation of Settlers of Catan. Has SSH based multiplayer. Made for fun as a personal project.
 {{< /project >}}
 
-{{< project title="Class booking system" image="images/cupos-talleres.png" repo="vichoreyes/reserva_clases" >}}
+{{< project title="Booking system" image="images/cupos-talleres.png" repo="vichoreyes/reserva_clases" >}}
 Built a class booking system for Club Alemán Andino in 2024 to explore web development with Elixir and Phoenix. The system has been in use for two years without major changes.
 {{< /project >}}
 

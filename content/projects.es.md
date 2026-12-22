@@ -11,7 +11,7 @@ menu:
 Una implementación del Colonos de Catán para la terminal. Hay multijugador con SSH. Hecha por el gusto de hacerlo.
 {{< /project >}}
 
-{{< project title="Sistema de reservas de clases" image="images/cupos-talleres.png" repo="vichoreyes/reserva_clases" >}}
+{{< project title="Sistema de reserva" image="images/cupos-talleres.png" repo="vichoreyes/reserva_clases" >}}
 El sistema de reservas de clases del Club Alemán Andino, probando el desarrollo web con Elixir y el framework Phoenix. El sistema se ha usado sin mayores cambios durante 2 años.
 {{< /project >}}
 
