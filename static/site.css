@@ -23,6 +23,22 @@ h1 {
   justify-content: space-between;
 }
 
+footer {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+footer p {
+  flex: 1;
+  margin: 0;
+}
+
+#language-picker {
+  flex: none;
+  margin: 0;
+}
+
 .masthead a[aria-current] {
   color: inherit;
   text-decoration: underline;
