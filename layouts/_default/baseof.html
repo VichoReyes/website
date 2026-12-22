@@ -27,7 +27,6 @@
     {{ block "main" . }}{{ end }}
   </main>
 
-  {{ if and (not .IsHome) (ne .Layout "cv") }}
   <footer>
     <p>
       You may be interested in my
@@ -37,7 +36,6 @@
       or just want to <a href="mailto:blog@vichoreyes.cl">Email me</a>
     </p>
   </footer>
-  {{ end }}
 </body>
 
 </html>

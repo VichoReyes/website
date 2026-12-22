@@ -28,14 +28,8 @@
   justify-self: center;
 }
 
-.home-grid p:first-child,
-.home-grid ul {
+.home-grid p:first-child {
   margin-top: 0;
-}
-
-.home-grid ul {
-  list-style: none;
-  padding: 0;
 }
 
 .cv-languages {
