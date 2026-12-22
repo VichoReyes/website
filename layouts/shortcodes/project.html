@@ -1,0 +1,12 @@
+{{- $title := .Get "title" -}}
+{{- $repo := .Get "repo" -}}
+{{- $source := resources.Get (.Get "image") -}}
+{{- $image := $source.Process "webp q85" -}}
+<figure>
+  <img src="{{ $image.RelPermalink }}" alt="" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy">
+  <figcaption>
+    <h2>{{ $title }}</h2>
+    {{ .Page.RenderString (dict "display" "block") (.Inner | strings.TrimSpace) }}
+    <a href="https://github.com/{{ $repo }}">GitHub: {{ path.Base $repo }}</a>
+  </figcaption>
+</figure>

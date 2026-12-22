@@ -5,26 +5,18 @@ menu:
     weight: 20
 ---
 
-## Class booking system
+<div class="project-grid">
 
-![](/images/cupos-talleres.png)
-
-Built a class booking system for Club Alemán Andino in 2024 to explore web development with Elixir and Phoenix. The system has been in use for two years without major changes.
-
-[GitHub: reserva_clases](https://github.com/vichoreyes/reserva_clases)
-
-## Pilpilang
-
-![](/images/regla-permisos-chat.png)
-
-For my degree project (2022-2023), I designed an authorization language for defining access rules in a PostgreSQL database and implemented a rule compiler in Haskell.
-
-[GitHub: pilpilang](https://github.com/vichoreyes/pilpilang)
-
-## El Poblador
-
-![](/images/tablero-catan-ascii.png)
-
+{{< project title="El Poblador" image="images/tablero-catan-ascii.png" repo="VichoReyes/el-poblador" >}}
 A terminal-based implementation of Settlers of Catan. Has SSH based multiplayer. Made for fun as a personal project.
+{{< /project >}}
 
-[GitHub: el-poblador](https://github.com/VichoReyes/el-poblador)
+{{< project title="Class booking system" image="images/cupos-talleres.png" repo="vichoreyes/reserva_clases" >}}
+Built a class booking system for Club Alemán Andino in 2024 to explore web development with Elixir and Phoenix. The system has been in use for two years without major changes.
+{{< /project >}}
+
+{{< project title="Pilpilang" image="images/regla-permisos-chat.png" repo="vichoreyes/pilpilang" >}}
+For my degree project (2022-2023), I designed an authorization language for defining access rules in a PostgreSQL database and implemented a rule compiler in Haskell.
+{{< /project >}}
+
+</div>
