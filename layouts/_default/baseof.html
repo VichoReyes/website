@@ -25,11 +25,6 @@
         <a href="{{ .URL }}"{{ if eq $ .Page }} aria-current="page"{{ else if .Page.IsAncestor $ }} aria-current="location"{{ end }}>{{ .Name }}</a>
         {{ end }}
       </nav>
-      {{ if .IsTranslated }}
-      <nav class="language-menu" aria-label="{{ T "language" }}">
-        {{ range .AllTranslations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .Language.Label }}</a>{{ end }}
-      </nav>
-      {{ end }}
     </div>
     <hr>
   </header>
@@ -52,6 +47,14 @@
       or just want to <a href="mailto:blog@vichoreyes.cl">Email me</a>
       {{ end }}
     </p>
+    {{ if .IsTranslated }}
+    <details class="language-picker">
+      <summary>{{ T "language" }}: {{ .Language.Label }}</summary>
+      {{ range .Translations }}
+      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
+      {{ end }}
+    </details>
+    {{ end }}
   </footer>
 </body>
 
