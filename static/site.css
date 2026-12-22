@@ -29,16 +29,6 @@ h1 {
   text-underline-offset: .2em;
 }
 
-.language-picker {
-  width: fit-content;
-  max-width: 100%;
-}
-
-.language-picker a {
-  display: block;
-  padding: .5rem;
-}
-
 .home-grid {
   display: grid;
   gap: 1rem 2rem;

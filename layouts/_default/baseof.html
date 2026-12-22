@@ -48,12 +48,15 @@
       {{ end }}
     </p>
     {{ if .IsTranslated }}
-    <details class="language-picker">
-      <summary>{{ T "language" }}: {{ .Language.Label }}</summary>
-      {{ range .Translations }}
-      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
-      {{ end }}
-    </details>
+    <label id="language-picker" hidden>{{ T "language" }}:
+      <select autocomplete="off">
+        {{ range .AllTranslations }}<option value="{{ .RelPermalink }}" lang="{{ .Language.Lang }}"{{ if eq . $ }} selected{{ end }}>{{ .Language.Label }}</option>{{ end }}
+      </select>
+    </label>
+    <script src="{{ "language-picker.js" | relURL }}" defer></script>
+    <noscript>
+      {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
+    </noscript>
     {{ end }}
   </footer>
 </body>
