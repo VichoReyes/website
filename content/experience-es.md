@@ -1,18 +1,10 @@
 ---
-title: CV (Español)
-layout: cv
+title: Experiencia
+aliases: [/cv-es/]
+layout: experience
 params:
   language: es
-  heading: 'Vicente Reyes Valdivieso: Currículum Vitae'
 ---
-
-## Resumen
-
-Ingeniero Civil en Computación de la Universidad de Chile, titulado con distinción máxima.
-
-Profesional con un perfil principalmente técnico, pero consciente de que los obstáculos más relevantes para los equipos suelen relacionarse con factores humanos, especialmente en entornos de cambio acelerado. Trabajando en la capacidad de identificar y solucionar estas situaciones.
-
-La experiencia en emprendimientos demuestra la capacidad de contribuir rápidamente a problemas variados, en entornos donde se está continuamente saliendo de la zona de confort, y donde las expectativas de autonomía son altas.
 
 ## Experiencia
 
@@ -59,14 +51,6 @@ Diseño e implementación del backend de una aplicación informacional sobre bon
 enero y febrero de 2020
 
 Investigación en la capacidad predictiva de distintos modelos de aprendizaje automático para los costos de seguros médicos. Se implementaron ciertos modelos dadas descripciones de sus arquitecturas. Otros, ya implementados, se optimizaron usando herramientas de profiling y vectorización.
-
-## Proyectos
-
-2024: El sistema de reservas de clases del Club Alemán Andino, probando el desarrollo web con Elixir y el framework Phoenix. El sistema se ha usado sin mayores cambios durante 2 años.
-
-2022-2023: Trabajo de título: Un lenguaje de autorización para definir reglas de acceso para una base de datos Postgres. Se implementó un compilador de reglas en Haskell.
-
-En la universidad, ayudante en los cursos Programación de Software de Sistemas y Arquitectura de Computadores.
 
 ## Herramientas: Lenguajes, inteligencias artificiales, despliegues
 

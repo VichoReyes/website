@@ -1,22 +1,13 @@
 ---
-title: CV
-aliases: [/cv-en/]
-layout: cv
+title: Experience
+aliases: [/cv/, /cv-en/]
+layout: experience
 params:
   language: en
-  heading: 'Vicente Reyes Valdivieso: Curriculum Vitae'
 menu:
   main:
     weight: 30
 ---
-
-## Summary
-
-Professional degree in Computer Engineering, University of Chile, with highest distinction.
-
-My background is primarily technical, however I recognize that the biggest challenges teams face often come down to human factors, especially in fast-changing environments. Currently improving my ability to identify and fix these situations.
-
-My experience at startups demonstrates my ability to face a wide range of problems independently and contribute quickly, in areas outside my comfort zone, and with high expectations of autonomy.
 
 ## Experience
 
@@ -63,14 +54,6 @@ Designed and implemented the backend of an application for looking up informatio
 Jan-Feb 2020
 
 Evaluated how well different machine learning models predicted health insurance costs. Implemented some models from descriptions of their architectures and optimized existing implementations using profiling tools and vectorization.
-
-## Projects
-
-Built a class booking system for Club Alemán Andino in 2024 to explore web development with Elixir and Phoenix. The system has been in use for two years without major changes.
-
-For my degree project (2022-2023), I designed an authorization language for defining access rules in a PostgreSQL database and implemented a rule compiler in Haskell.
-
-Served as a teaching assistant for Systems Software Programming and Computer Architecture at university.
 
 ## Programming Languages, AI, and Deployment
 
