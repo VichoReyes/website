@@ -7,9 +7,7 @@ menu:
     weight: 30
 ---
 
-## Experience
-
-### ZeroFox: Software Engineer
+## ZeroFox: Software Engineer {.cv-position}
 
 Jan 2026 - Oct 2026
 
@@ -17,7 +15,7 @@ Developed microservices in Go and APIs with Django REST Framework. Used Terrafor
 
 Collaborated on a team that made extensive use of AI tools and adapted to major changes in the organization and in team roles.
 
-### Acelerex: Algorithms Engineer
+## Acelerex: Algorithms Engineer {.cv-position}
 
 Apr 2024 - Dec 2025
 
@@ -29,7 +27,7 @@ Developed optimization and forecasting algorithms to improve the reliability and
 
 The role also required learning electrical engineering concepts and working fluently in English.
 
-### Vigigo/SIIN: Full-Stack Developer
+## Vigigo/SIIN: Full-Stack Developer {.cv-position}
 
 Internship in 2022, full-time in 2023
 
@@ -41,13 +39,13 @@ Helped develop a Django application for warehouse and sales management (WMS + CR
 
 Worked directly with clients and prospects to identify their needs.
 
-### LVA Índices: Intern
+## LVA Índices: Intern {.cv-position}
 
 Second half of 2021
 
 Designed and implemented the backend of an application for looking up information on corporate bonds and other fixed-income instruments, working with five other students and the client. I proposed most of the FastAPI-based architecture and development workflow.
 
-### Allm, Japan: Intern
+## Allm, Japan: Intern {.cv-position}
 
 Jan-Feb 2020
 

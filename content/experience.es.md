@@ -7,9 +7,7 @@ menu:
     weight: 30
 ---
 
-## Experiencia
-
-### ZeroFox: Ingeniero de Software
+## ZeroFox: Ingeniero de Software {.cv-position}
 
 enero de 2026 - octubre de 2026
 
@@ -17,7 +15,7 @@ Desarrollo de microservicios en Go y de APIs con Django REST Framework. Trabajo 
 
 Colaboración en un equipo con un alto uso de herramientas de inteligencia artificial, y adaptación ante cambios importantes en la organización y los roles del equipo.
 
-### Acelerex: Ingeniero de Algoritmos
+## Acelerex: Ingeniero de Algoritmos {.cv-position}
 
 abril de 2024 - diciembre de 2025
 
@@ -29,7 +27,7 @@ Desarrollo de algoritmos de optimización y predicción para mejorar la confiabi
 
 También fue esencial aprender conceptos de ingeniería eléctrica y desenvolverse con fluidez en inglés.
 
-### Vigigo/SIIN: Desarrollador Full-stack
+## Vigigo/SIIN: Desarrollador Full-stack {.cv-position}
 
 Práctica profesional en 2022, y luego full time en 2023
 
@@ -41,13 +39,13 @@ Colaboración en el desarrollo de una aplicación Django con funcionalidades de 
 
 El trabajo también involucró la comunicación directa con clientes y clientes potenciales para identificar sus necesidades.
 
-### LVA Índices: Practicante
+## LVA Índices: Practicante {.cv-position}
 
 segundo semestre de 2021
 
 Diseño e implementación del backend de una aplicación informacional sobre bonos corporativos y otros instrumentos de renta fija, en conjunto con otros 5 estudiantes y el cliente. La arquitectura basada en FastAPI y el flujo de desarrollo fueron mayoritariamente propuestas mías.
 
-### Allm, Japón: Practicante
+## Allm, Japón: Practicante {.cv-position}
 
 enero y febrero de 2020
 
