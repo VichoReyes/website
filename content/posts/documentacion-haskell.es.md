@@ -1,4 +1,5 @@
 ---
+url: /documentacion-haskell/
 title: The weakness of Haskell's docs
 date: 2023-06-06
 ---

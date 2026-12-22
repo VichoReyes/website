@@ -2,8 +2,6 @@
 title: Experience
 aliases: [/cv/, /cv-en/]
 layout: experience
-params:
-  language: en
 menu:
   main:
     weight: 30

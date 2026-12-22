@@ -1,4 +1,5 @@
 ---
+url: /asistentes-virtuales/
 title: "Asistentes Virtuales: Los problemas causados por TIs ¿se pueden solucionar con más TIs?"
 date: 2021-09-30
 ---

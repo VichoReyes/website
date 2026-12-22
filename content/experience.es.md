@@ -1,9 +1,10 @@
 ---
 title: Experiencia
-aliases: [/cv-es/]
+aliases: [../cv-es/, ../experience-es/]
 layout: experience
-params:
-  language: es
+menu:
+  main:
+    weight: 30
 ---
 
 ## Experiencia

@@ -1,4 +1,5 @@
 ---
+url: /lo-que-no-importa/
 title: Lo que no importa con Daniel Matamala
 date: 2026-08-22
 ---

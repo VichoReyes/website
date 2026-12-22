@@ -1,11 +1,5 @@
 {{ define "main" }}
-<article class="cv" lang="{{ .Params.language }}">
-  <nav class="cv-languages" aria-label="{{ if eq .Params.language "es" }}Idioma de la página{{ else }}Page language{{ end }}">
-    <strong>{{ if eq .Params.language "es" }}Idioma:{{ else }}Language:{{ end }}</strong>
-    {{ range slice (site.GetPage "/experience") (site.GetPage "/experience-es") }}
-      <a href="{{ .RelPermalink }}" lang="{{ .Params.language }}" hreflang="{{ .Params.language }}" {{ if eq . $ }}aria-current="page"{{ else }}rel="alternate"{{ end }}>{{ if eq .Params.language "es" }}Español{{ else }}English{{ end }}</a>
-    {{ end }}
-  </nav>
+<article class="cv">
   <h1>{{ .Title }}</h1>
   {{ .Content }}
 </article>

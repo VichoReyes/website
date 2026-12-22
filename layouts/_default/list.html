@@ -1,12 +1,15 @@
 {{ define "main" }}
-<h1>Blog</h1>
-{{ range .Pages }}
-<h2>
-  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-</h2>
-<small>Published {{ .Date.Format "2006-01-02" }}</small>
-{{ .Summary }}
-<p><a href="{{ .RelPermalink }}">Read more</a></p>
+<h1>{{ .Title }}</h1>
+{{ $pages := .Pages }}
+{{ if and .IsSection (eq .Section "posts") }}
+  {{ $pages = slice }}
+  {{ range hugo.Sites }}{{ $pages = $pages | append (where .RegularPages "Section" "posts") }}{{ end }}
+{{ end }}
+{{ range sort $pages "Date" "desc" }}
+<h2 lang="{{ .Language.Lang }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+<small>{{ T "published" }} {{ .Date.Format "2006-01-02" }}</small>
+<div lang="{{ .Language.Lang }}">{{ .Summary }}</div>
+<p><a href="{{ .RelPermalink }}">{{ T "readMore" }}</a></p>
 <hr>
 {{ end }}
 {{ end }}

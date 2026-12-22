@@ -1,5 +1,9 @@
 {{ define "main" }}
-<h1>404 - Page not found</h1>
-<p>Sorry, we can't find that page that you're looking for. You can try again by going <a href="/">back to the homepage</a>.</p>
-<p><a href="/"><img src="/images/404.jpg" alt="404 image" style="width: 400px;"/></a></p>
+<h1>404</h1>
+{{ if eq .Language.Lang "es" }}
+<p>Página no encontrada. <a href="{{ site.Home.RelPermalink }}">Volver al inicio</a>.</p>
+{{ else }}
+<p>Sorry, we can't find that page that you're looking for. You can try again by going <a href="{{ site.Home.RelPermalink }}">back to the homepage</a>.</p>
+{{ end }}
+{{ with resources.Get "images/404.jpg" }}<a href="{{ site.Home.RelPermalink }}"><img src="{{ .RelPermalink }}" alt="404" style="width: 400px;"></a>{{ end }}
 {{ end }}

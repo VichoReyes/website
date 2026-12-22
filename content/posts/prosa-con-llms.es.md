@@ -1,4 +1,5 @@
 ---
+url: /prosa-con-llms/
 title: Prosa o viñetas con LLMs
 date: 2025-08-23
 ---

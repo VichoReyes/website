@@ -45,26 +45,6 @@ h1 {
   margin-top: 0;
 }
 
-.cv-languages {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .75rem;
-  margin-top: 1rem;
-}
-
-.cv-languages a {
-  padding: .25rem .6rem;
-  border: 1px solid currentColor;
-  border-radius: .3rem;
-}
-
-.cv-languages [aria-current] {
-  background: var(--background);
-  color: inherit;
-  font-weight: bold;
-}
-
 .cv h2 {
   margin-top: 1.7em;
   padding-bottom: .15em;

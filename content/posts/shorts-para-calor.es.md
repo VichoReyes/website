@@ -1,4 +1,5 @@
 +++
+url = "/shorts-para-calor/"
 title = '¿Es mejor usar shorts o pantalones largos cuando hace calor?'
 date = 2026-01-18T15:36:35Z
 draft = true

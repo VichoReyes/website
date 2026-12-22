@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ .Language.Lang }}">
 
 <head>
   <meta charset="UTF-8">
@@ -7,18 +7,29 @@
   <title>{{ .Title }} | {{ .Site.Title }}</title>
   <link rel="stylesheet" href="/vendor/water.css">
   <link rel="stylesheet" href="/site.css">
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="/index.xml">
+  {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="RSS" href="{{ .RelPermalink }}">{{ end }}
+  {{ if ne .Kind "404" }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ if .IsTranslated }}{{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{ end }}{{ end }}
+  {{ end }}
 </head>
 
 <body>
   <header>
     <div class="masthead">
-      <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
-      <nav aria-label="Sections">
+      <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
+      <nav aria-label="{{ T "sections" }}">
         {{ range site.Menus.main }}
         <a href="{{ .URL }}"{{ if eq $ .Page }} aria-current="page"{{ else if .Page.IsAncestor $ }} aria-current="location"{{ end }}>{{ .Name }}</a>
         {{ end }}
       </nav>
+      {{ if .IsTranslated }}
+      <nav class="language-menu" aria-label="{{ T "language" }}">
+        {{ range .AllTranslations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .Language.Label }}</a>{{ end }}
+      </nav>
+      {{ end }}
     </div>
     <hr>
   </header>
@@ -29,11 +40,17 @@
 
   <footer>
     <p>
+      {{ if eq .Language.Lang "es" }}
+      <a href="https://github.com/VichoReyes">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/vicente-reyes-valdivieso/">LinkedIn</a> ·
+      <a href="mailto:blog@vichoreyes.cl">Correo</a>
+      {{ else }}
       You may be interested in my
       <a href="https://github.com/VichoReyes">GitHub</a>,
       my
       <a href="https://www.linkedin.com/in/vicente-reyes-valdivieso/">LinkedIn profile</a>
       or just want to <a href="mailto:blog@vichoreyes.cl">Email me</a>
+      {{ end }}
     </p>
   </footer>
 </body>
