@@ -2,7 +2,7 @@
 title: Vicente
 ---
 
-Professional degree in Computer Engineering, University of Chile, with highest distinction.
+Professional degree in Computer Engineering, University of Chile.
 
 My background is primarily technical, however I recognize that the biggest challenges teams face often come down to human factors, especially in fast-changing environments. Currently improving my ability to identify and fix these situations.
 
