@@ -1,5 +1,5 @@
 ---
-title: Vicho Reyes
+title: Me
 ---
 
 Professional degree in Computer Engineering, University of Chile, with highest distinction.

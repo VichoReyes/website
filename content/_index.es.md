@@ -1,5 +1,5 @@
 ---
-title: Vicho Reyes
+title: Yo
 ---
 
 Ingeniero Civil en Computación de la Universidad de Chile

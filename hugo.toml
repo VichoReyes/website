@@ -1,5 +1,5 @@
 baseURL = 'https://vichoreyes.cl/'
-title = "Vicho Reyes's Website"
+title = 'Vicho Reyes'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
 
@@ -11,7 +11,7 @@ weight = 1
 [languages.es]
 label = 'Español'
 locale = 'es'
-title = 'Sitio de Vicho Reyes'
+title = 'Vicho Reyes'
 weight = 2
 
 # Extract date from filename (Jekyll-style: 2019-11-01-slug.md)
